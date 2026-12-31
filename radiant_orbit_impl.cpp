@@ -11,38 +11,6 @@ void encode_hamming74_codeword() {
     (void)result;
 }
 
-void compute_legendre_symbol() {
-    long long a = 5, p = 11;
-    long long e = (p - 1) / 2;
-    long long power = 1, b = ((a % p) + p) % p;
-    while (e > 0) {
-        if (e & 1) power = power * b % p;
-        b = b * b % p;
-        e >>= 1;
-    }
-    int legendre = (power == 0) ? 0 : (power == 1 ? 1 : -1);
-    (void)legendre;
-}
-
-void find_all_anagrams_sliding() {
-    std::string s = "cbaebabacd", p = "abc";
-    std::vector<std::size_t> starts;
-    if (p.size() <= s.size()) {
-        int need[26] = {0}, window[26] = {0};
-        for (char c : p) ++need[c - 'a'];
-        for (std::size_t i = 0; i < s.size(); ++i) {
-            ++window[s[i] - 'a'];
-            if (i >= p.size()) --window[s[i - p.size()] - 'a'];
-            if (i + 1 >= p.size()) {
-                bool same = true;
-                for (int k = 0; k < 26; ++k) if (need[k] != window[k]) same = false;
-                if (same) starts.push_back(i + 1 - p.size());
-            }
-        }
-    }
-    (void)starts.size();
-}
-
 void dutch_flag_three_way() {
     int colors[10] = {2, 0, 1, 2, 1, 0, 0, 2, 1, 0};
     int low = 0, mid = 0, high = 9;
